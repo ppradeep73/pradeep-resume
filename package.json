@@ -1,6 +1,4 @@
 {
-  "name": "pradeep-resume",
-  "private": true,
   "homepage": "https://ppradeep73.github.io/pradeep-resume",
   "scripts": {
     "dev": "vite",

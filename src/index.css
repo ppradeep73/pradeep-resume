@@ -1,68 +1,225 @@
+/* RESET */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-.app {
-  font-family: Arial, sans-serif;
-  padding: 40px;
-  background: #f4f6f8;
-  color: #333;
-  min-height: 100vh;
+/* COLOR SYSTEM */
+:root {
+  --bg-main: #f1f5f9;
+  --bg-accent: #e0e7ff;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --border: rgba(15, 23, 42, 0.08);
+  --shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
 }
 
 .dark {
-  background: #121212;
-  color: #eaeaea;
+  --bg-main: #020617;
+  --bg-accent: #020617;
+  --card-bg: rgba(15, 23, 42, 0.9);
+  --text-main: #e5e7eb;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  color: #fff;
+  h1 {
+    color: #000;
+  }
 }
 
-.header {
+/* BODY */
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top left, var(--bg-accent) 0%, transparent 45%),
+    radial-gradient(circle at bottom right, #dbeafe 0%, transparent 45%),
+    var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+  padding: 90px 20px 70px;
   text-align: center;
-  margin-bottom: 30px;
+  position: relative;
 }
 
-.actions {
-  margin-top: 15px;
+.hero h1 {
+  font-size: 46px;
+  letter-spacing: -1px;
+}
+
+.role {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* BUTTONS */
+.hero-actions {
+  margin-top: 28px;
 }
 
 .btn {
-  padding: 10px 15px;
-  margin: 5px;
-  border-radius: 6px;
-  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 14px;
   border: none;
   cursor: pointer;
-  background: #2563eb;
-  color: white;
+  font-size: 14px;
+  margin: 6px;
+  transition: all 0.25s ease;
 }
 
-.btn.secondary {
-  background: #555;
+.btn.primary {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
 }
 
-section {
-  margin: 30px auto;
-  max-width: 800px;
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  backdrop-filter: blur(8px);
+}
+
+.dark .btn.ghost {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* LAYOUT */
+.container {
+  max-width: 980px;
+  margin: auto;
+  padding: 20px;
+  display: grid;
+  gap: 36px;
+}
+
+/* CARD */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border-radius: 22px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  margin-bottom: 14px;
+  font-size: 22px;
+}
+
+/* SKILLS */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .skills span {
-  display: inline-block;
-  background: #e0e7ff;
-  color: #000;
-  padding: 6px 10px;
-  margin: 5px;
-  border-radius: 5px;
-  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.15),
+    rgba(79, 70, 229, 0.15)
+  );
+  color: var(--primary);
+  font-size: 13px;
+  transition: transform 0.2s ease;
 }
 
-.dark .skills span {
-  background: #1f2937;
-  color: #fff;
+.skills span:hover {
+  transform: translateY(-2px);
 }
 
-footer {
+/* TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 26px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--primary), transparent);
+}
+
+.item {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  border-radius: 50%;
+  margin-top: 6px;
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.15);
+}
+
+/* FOOTER */
+.footer {
   text-align: center;
-  margin-top: 40px;
-  font-size: 14px;
+  padding: 50px 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ANIMATIONS */
+.fade-in {
+  animation: fade 0.9s ease forwards;
+}
+
+.slide-up {
+  opacity: 0;
+  animation: slide 0.9s ease forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.2s;
+}
+.delay-2 {
+  animation-delay: 0.4s;
+}
+.delay-3 {
+  animation-delay: 0.6s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
